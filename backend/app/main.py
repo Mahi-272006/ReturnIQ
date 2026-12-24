@@ -151,3 +151,25 @@ def financial_impact():
     rows.sort(key=lambda x: -x['excess'])
     return {'purchases': int(len(events)), 'returns': int(events['isReturned'].sum()),
             'overall': overall, 'rows': rows}
+
+@app.get('/api/v1/explainability/global')
+def global_importance():
+    s = pd.read_csv(ART / 'shap_importance.csv', index_col=0).iloc[:, 0]
+    return [{'feature': labels.get(f, f), 'impact': round(float(v), 3)}
+            for f, v in s.sort_values(ascending=False).items()]
+
+
+@app.get('/api/v1/examples')
+def examples():
+    result = {}
+    for name, key in [('customer_id', 'hash(customerId)'), ('variant_id', 'hash(variantID)')]:
+        result[name] = str(stats[key]['count'].idxmax())
+    return result
+
+
+@app.get('/api/v1/analytics/regions')
+def regions():
+    df = pd.read_parquet(ART / 'fit.parquet', columns=['shippingCountry', 'isReturned'])
+    g = df.groupby('shippingCountry')['isReturned'].agg(['count', 'mean'])
+    return [{'country': str(i), 'sales': int(r['count']), 'rate': round(float(r['mean']) * 100, 1)}
+            for i, r in g.iterrows()]

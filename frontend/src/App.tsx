@@ -6,7 +6,13 @@ import ReturnReasons from './pages/ReturnReasons'
 
 import Impact from './pages/Impact'
 
+import Explainability from './pages/Explainability'
+
+import Regions from './pages/Regions'
+
 const PAGES = {
+  'Regional Analytics': Regions,
+  Explainability,
   'Business Impact': Impact,
   Overview,
   'Risk Prediction': RiskPrediction,

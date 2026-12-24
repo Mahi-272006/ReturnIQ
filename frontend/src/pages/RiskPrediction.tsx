@@ -18,7 +18,7 @@ const COLORS = { low: 'bg-green-100', medium: 'bg-amber-100', high: 'bg-red-100'
 
 export default function App() {
   const [form, setForm] = useState<Record<string, string>>({
-    age: '28', price: '30', discount: '15', is_male: '0', premier: '0',
+    customer_id: '', variant_id: '', age: '28', price: '30', discount: '15', is_male: '0', premier: '0',
     shipping_country: 'Country_G', product_type: 'productType_B', brand: 'Brand_K',
   })
   const [result, setResult] = useState<Result | null>(null)
@@ -29,7 +29,7 @@ export default function App() {
     setError('')
     setResult(null)
     try {
-      const body = { ...form, age: +form.age, price: +form.price,
+      const body = { ...form, customer_id: form.customer_id.trim() || null, variant_id: form.variant_id.trim() || null, age: +form.age, price: +form.price,
         discount: +form.discount, is_male: +form.is_male, premier: +form.premier }
       const res = await fetch('/api/v1/predict', {
         method: 'POST',
@@ -62,8 +62,19 @@ export default function App() {
     <main className="mx-auto max-w-xl p-6">
       <h1 className="mb-4 text-2xl font-bold">ReturnIQ: Return Risk</h1>
       <form onSubmit={submit} className="grid grid-cols-2 gap-3">
-        {NUMBERS.map(n => field(n, n === 'price' ? 'Price (GBP)' : n))}
-        {field('is_male', 'isMale', [['0', 'No'], ['1', 'Yes']])}
+        {(['customer_id', 'variant_id'] as const).map(n => (
+          <label key={n} className="col-span-2 block text-sm">
+            {n === 'customer_id' ? 'Customer ID (optional)' : 'Variant ID (optional)'}
+            <input className="mt-1 w-full rounded border p-2" pattern="-?[0-9]+"
+              value={form[n]} onChange={e => setForm({ ...form, [n]: e.target.value })} />
+          </label>
+        ))}
+        <button type="button" className="col-span-2 rounded border p-2"
+          onClick={() => fetch('/api/v1/examples').then(r => r.json()).then(x => setForm({ ...form, ...x }))}>
+          Use example IDs
+        </button>
+        {NUMBERS.map(n => field(n, n === 'price' ? 'Price (GBP)' : n === 'age' ? 'Age' : 'Average discount'))}
+        {field('is_male', 'Male', [['0', 'No'], ['1', 'Yes']])}
         {field('premier', 'Premier', [['0', 'No'], ['1', 'Yes']])}
         {Object.entries(SELECTS).map(([n, list]) =>
           field(n, n.replace('_', ' '), list.map(v => [v, v])))}
