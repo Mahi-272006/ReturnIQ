@@ -1,0 +1,30 @@
+# ReturnIQ
+
+Predicts whether a fashion purchase will be returned and explains the prediction.
+
+## Features
+Risk prediction with SHAP factors, overview, product insights, return reason summaries and a savings simulator.
+
+## Stack
+XGBoost, scikit-learn, FastAPI, PostgreSQL, React, TypeScript, Tailwind, Recharts.
+
+## Results on the test set
+| Model | PR-AUC | ROC-AUC |
+|---|---|---|
+| XGBoost (used in the app) | 0.706 | 0.687 |
+| GraphSAGE | 0.710 | 0.692 |
+
+The test return rate is 54.5%, which is the PR-AUC of a model with no skill.
+
+## Leakage
+The provided customer return rates appeared to include the outcomes being predicted, so the provided return statistics were excluded and history was rebuilt.
+
+## Limitations
+No order dates or per-purchase return reasons. The sample's return rate is not typical of retail. Savings are scenarios based on an assumed cost.
+
+## Run it
+Data: ASOS GraphReturns (https://osf.io/c793h/, CC BY 4.0). Model files are not in this repository; create them with the training notebooks and put them in ml/artifacts.
+
+Backend: add backend/.env with DATABASE_URL, install backend/requirements.txt, then run `python -m uvicorn app.main:app` from backend.
+
+Frontend: `npm install` and `npm run dev` from frontend.

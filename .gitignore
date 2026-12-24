@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.db
+node_modules/
+dist/
+frontend-js/
+ml/artifacts/*
+!ml/artifacts/requirements-ml.txt
