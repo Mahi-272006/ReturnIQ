@@ -173,3 +173,7 @@ def regions():
     g = df.groupby('shippingCountry')['isReturned'].agg(['count', 'mean'])
     return [{'country': str(i), 'sales': int(r['count']), 'rate': round(float(r['mean']) * 100, 1)}
             for i, r in g.iterrows()]
+
+
+from app.extras import build_router
+app.include_router(build_router(predict, Purchase))
