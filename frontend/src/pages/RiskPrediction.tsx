@@ -10,7 +10,7 @@ type Result = {
 const letters = (prefix: string, list: string) => [...list].map(l => `${prefix}_${l}`)
 const SELECTS = {
   shipping_country: letters('Country', 'ABCDEFGHI'),
-  product_type: letters('productType', 'ABCDEFGHIJK'),
+  product_type: [...letters('productType', 'ABCDEFGHIJ'), 'Jeans'],
   brand: letters('Brand', 'ABCDEFGIJK'),
 }
 const NUMBERS = ['age', 'price', 'discount'] as const
@@ -94,3 +94,4 @@ export default function App() {
     </main>
   )
 }
+

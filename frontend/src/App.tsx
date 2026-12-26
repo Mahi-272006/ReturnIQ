@@ -9,7 +9,10 @@ import Impact from './pages/Impact'
 
 import Operations from './pages/Operations'
 
+import Recommendations from './pages/Recommendations'
+
 const PAGES = {
+  Recommendations,
   Overview,
   'Risk Prediction': RiskPrediction,
   'Product Insights': ProductInsights,
